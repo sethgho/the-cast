@@ -340,6 +340,12 @@ MEMES = {
                            extra="Keep the dark crowded bar from the photograph: the big glowing orange-red sign behind him and the crowd on both sides.",
                            scene="At a crowded bar at night with glowing orange lights, wearing a dark shirt",
                            action="He sways drunkenly and laughs, giddy and loose, head lolling"),
+    "facepalm": dict(pick=0, caption=0.0, top=0.95,
+                     face="eyes cast down, weary and exasperated, eyebrows low, mouth closed under the moustache, NOT smiling",
+                     extra="Keep the glowing blue panels behind him.",
+                     scene="Sitting in front of glowing blue wall panels, wearing a red and black uniform",
+                     action="He closes his eyes, lowers his head and slowly raises one hand to cover "
+                            "his face in weary exasperation"),
     "elaine": dict(pick=0, caption=0.0, top=1.0,
                    face="fully committed to the dance, grinning",
                    scene="At a crowded office party, keeping the same clothing",
