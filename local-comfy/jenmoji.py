@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sethmoji as B  # noqa: E402
 
-B.ROOT = "/home/wilson/scratch/jenmoji"
+B.ROOT = f"{B.HOME}/scratch/jenmoji"
 B.WHO = "jen"
 B.PREFIX = "jenmoji"
 B.MAC_DIR = "Documents/avatars/jenmojis"

@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import sethmoji as B  # noqa: E402
 
 SETH_MEMES = dict(B.MEMES)
-B.ROOT = "/home/wilson/scratch/boldmoji"
+B.ROOT = f"{B.HOME}/scratch/boldmoji"
 B.WHO = "bold"
 B.PREFIX = "boldmoji"
 B.MAC_DIR = "Documents/avatars/boldmojis"

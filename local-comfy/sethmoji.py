@@ -17,7 +17,7 @@ Per meme, in order:
   emoji     square crop around the subject across ALL frames, 128px, one-bit alpha, halftone
             smoothed, frame rate stepped down until it fits Slack's 128KB
   compare   original and Seth side by side, as a GIF
-  deliver   copy both to the Mac's ~/Documents/avatars/sethmojis/
+  deliver   copy into the gallery (and to a Mac, when SETHMOJI_MAC names a login)
 
 Sources are Tenor's copies of each meme; see sethmoji_source.py.
 """
@@ -38,9 +38,11 @@ import smoke_test as S  # noqa: E402
 from build_workflows import BGREMOVAL, NEGATIVE, STEPS  # noqa: E402
 from run_animate2 import build as animate_graph  # noqa: E402
 
-ROOT = "/home/wilson/scratch/sethmoji"
-GPU = "wilson@192.168.0.210"
-MAC = "sethgho@100.64.185.78"
+HOME = os.path.expanduser("~")
+ROOT = f"{HOME}/scratch/sethmoji"
+# The SSH login on gpu-worker (inputs go to its comfyui/input by scp), and an optional Mac for a delivery copy.
+GPU = os.environ.get("GPU_WORKER", "wilson@192.168.0.210")
+MAC = os.environ.get("SETHMOJI_MAC", "")
 MAC_DIR = "Documents/avatars/sethmojis"
 # who the set is of, and the prefix for files in ComfyUI's input folder; jenmoji.py swaps both
 WHO = "seth"
@@ -692,22 +694,23 @@ def full(name):
     print(f"{name} full {fps}fps {os.path.getsize(out)//1024}KB")
 
 def deliver(name):
-    """To the Mac folder, and onto the gallery page -- the page is the source of truth, so a
+    """Onto the gallery page (and to the Mac folder, when SETHMOJI_MAC is set) -- the page is the source of truth, so a
     meme that is not on it does not exist. Sethmojis go into the sethmojis repo; the other sets'
     pages are rebuilt from the artifact folder by emoji_gallery.py when <PREFIX>s.json sits here."""
     dd = d(name)
     files = [f"{dd}/{name}-{WHO}{suf}" for suf in (".gif", "-comparison.gif", "-full.gif", "-hires.mp4")]
     files = [f for f in files if os.path.exists(f)]
-    sh("scp", "-q", *files, f"{MAC}:{MAC_DIR}/")
+    if MAC:
+        sh("scp", "-q", *files, f"{MAC}:{MAC_DIR}/")
     if PREFIX == "sethmoji":
         # Sethmojis are their own repo now (heidihowilson/sethmojis): copy in, rebuild, then commit and push there.
-        repo = "/home/wilson/dev/sethmojis"
+        repo = f"{HOME}/dev/sethmojis"
         for f in files:
             shutil.copy(f, f"{repo}/docs")
         sh(sys.executable, f"{repo}/build.py")
         print(f"{name} delivered; commit and push {repo} to publish")
         return
-    art = f"/home/wilson/artifacts/{PREFIX}s"
+    art = f"{HOME}/artifacts/{PREFIX}s"
     if os.path.exists(f"{HERE}/{PREFIX}s.json"):
         os.makedirs(art, exist_ok=True)
         for f in files:

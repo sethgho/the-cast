@@ -29,7 +29,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sethmoji as M  # noqa: E402
 
-ROOT = "/home/wilson/scratch/higgs"
+ROOT = os.path.expanduser("~/scratch/higgs")
 GPU = M.GPU
 SAM = "sam3.1_multiplex_fp16.safetensors"
 SCAIL = dict(dit="wan2.1_14B_SCAIL_2_int8_convrot.safetensors", dpo="wan2.1_SCAIL_2_DPO_lora_bf16.safetensors",
