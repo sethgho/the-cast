@@ -75,6 +75,7 @@ MEMES = {
     "point-laugh2": "laughing pointing at you",
     "point-laugh3": "man pointing laughing hysterically",
     "point-laugh4": "kevin hart pointing laughing",
+    "facepalm": "picard facepalm",
 }
 
 
