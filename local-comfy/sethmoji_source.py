@@ -14,7 +14,7 @@ import subprocess
 import sys
 import urllib.request
 
-OUT = "/home/wilson/scratch/sethmoji"
+OUT = os.path.expanduser("~/scratch/sethmoji")
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
 MEMES = {
     "blink": "blinking guy",

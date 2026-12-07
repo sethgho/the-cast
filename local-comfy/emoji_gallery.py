@@ -26,7 +26,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SET = sys.argv[1]
-ART = f"/home/wilson/artifacts/{SET}"
+ART = os.path.expanduser(f"~/artifacts/{SET}")
 CFG = json.load(open(f"{HERE}/{SET}.json"))
 WHO = CFG["who"]
 IMG = (".gif", ".png", ".jpg", ".webp")
