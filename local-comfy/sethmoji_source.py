@@ -16,6 +16,7 @@ import urllib.request
 
 OUT = os.path.expanduser("~/scratch/sethmoji")
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
+CELL = (200, 150)  # one frame of the contact sheet, in pixels
 MEMES = {
     "blink": "blinking guy",
     "nod": "robert redford nod",
@@ -100,6 +101,31 @@ def mp4_of(view):
     return None
 
 
+def sheet(d):
+    """Contact sheet <d>/sheet.png: six frames from each candidate, one row per candidate.
+
+    Each frame sits in a cell of one size, so that candidates of different sizes stack.
+    """
+    rows = []
+    for k in range(3):
+        src = f"{d}/c{k}.mp4"
+        if not os.path.exists(src) or os.path.getsize(src) < 1000:
+            continue
+        row = f"{d}/row{k}.png"
+        cell = f"scale={CELL[0]}:{CELL[1]}:force_original_aspect_ratio=decrease,pad={CELL[0]}:{CELL[1]}:(ow-iw)/2:(oh-ih)/2"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf",
+                        f"thumbnail=4,{cell},tile=6x1", "-frames:v", "1", row], check=False)
+        if os.path.exists(row):
+            rows.append(row)
+    if rows:
+        args = ["ffmpeg", "-y", "-loglevel", "error"]
+        for r in rows:
+            args += ["-i", r]
+        args += ["-filter_complex", f"vstack=inputs={len(rows)}" if len(rows) > 1 else "null",
+                 f"{d}/sheet.png"]
+        subprocess.run(args, check=False)
+
+
 def main(names):
     for name in names:
         d = f"{OUT}/{name}"
@@ -111,24 +137,7 @@ def main(names):
             dest = f"{d}/c{k}.mp4"
             subprocess.run(["curl", "-sL", "-m", "30", "-A", UA["User-Agent"], "-o", dest, url], check=False)
             json.dump({"view": v, "url": url}, open(f"{d}/c{k}.json", "w"))
-        # sheet: 5 frames from each candidate, one row per candidate
-        rows = []
-        for k in range(3):
-            src = f"{d}/c{k}.mp4"
-            if not os.path.exists(src) or os.path.getsize(src) < 1000:
-                continue
-            row = f"{d}/row{k}.png"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf",
-                            "thumbnail=4,scale=-2:120,tile=6x1", "-frames:v", "1", row], check=False)
-            if os.path.exists(row):
-                rows.append(row)
-        if rows:
-            args = ["ffmpeg", "-y", "-loglevel", "error"]
-            for r in rows:
-                args += ["-i", r]
-            args += ["-filter_complex", f"vstack=inputs={len(rows)}" if len(rows) > 1 else "null",
-                     f"{d}/sheet.png"]
-            subprocess.run(args, check=False)
+        sheet(d)
         print(name, [os.path.getsize(f"{d}/c{k}.mp4") // 1024 for k in range(3) if os.path.exists(f"{d}/c{k}.mp4")], "KB")
 
 
