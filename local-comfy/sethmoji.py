@@ -17,7 +17,9 @@ Per meme, in order:
   emoji     square crop around the subject across ALL frames, 128px, one-bit alpha, halftone
             smoothed, frame rate stepped down until it fits Slack's 128KB
   compare   original and Seth side by side, as a GIF
-  deliver   copy into the gallery (and to a Mac, when SETHMOJI_MAC names a login)
+  deliver   copy into the sethmojis repo and rebuild its page (and copy to a Mac, when SETHMOJI_MAC
+            names a login). SETHMOJIS_REPO names the folder: set it to a worktree, so that the
+            clone's main branch stays clean. The default is ~/dev/sethmojis.
 
 Sources are Tenor's copies of each meme; see sethmoji_source.py.
 """
@@ -44,6 +46,8 @@ ROOT = f"{HOME}/scratch/sethmoji"
 GPU = os.environ.get("GPU_WORKER", "wilson@192.168.0.210")
 MAC = os.environ.get("SETHMOJI_MAC", "")
 MAC_DIR = "Documents/avatars/sethmojis"
+# Where deliver puts a sethmoji: the clone of heidihowilson/sethmojis, or a worktree of it.
+REPO = os.path.expanduser(os.environ.get("SETHMOJIS_REPO") or "~/dev/sethmojis")
 # who the set is of, and the prefix for files in ComfyUI's input folder; jenmoji.py swaps both
 WHO = "seth"
 PREFIX = "sethmoji"
@@ -710,11 +714,12 @@ def deliver(name):
         sh("scp", "-q", *files, f"{MAC}:{MAC_DIR}/")
     if PREFIX == "sethmoji":
         # Sethmojis are their own repo now (heidihowilson/sethmojis): copy in, rebuild, then commit and push there.
-        repo = f"{HOME}/dev/sethmojis"
+        if not os.path.isdir(f"{REPO}/docs") or not os.path.isfile(f"{REPO}/build.py"):
+            raise SystemExit(f"{REPO} is not a checkout of the sethmojis repo: it needs docs/ and build.py")
         for f in files:
-            shutil.copy(f, f"{repo}/docs")
-        sh(sys.executable, f"{repo}/build.py")
-        print(f"{name} delivered; commit and push {repo} to publish")
+            shutil.copy(f, f"{REPO}/docs")
+        sh(sys.executable, f"{REPO}/build.py")
+        print(f"{name} delivered; commit and push {REPO} to publish")
         return
     art = f"{HOME}/artifacts/{PREFIX}s"
     if os.path.exists(f"{HERE}/{PREFIX}s.json"):
