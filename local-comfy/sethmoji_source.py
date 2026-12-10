@@ -112,6 +112,8 @@ def sheet(d):
         if not os.path.exists(src) or os.path.getsize(src) < 1000:
             continue
         row = f"{d}/row{k}.png"
+        if os.path.exists(row):
+            os.remove(row)
         cell = f"scale={CELL[0]}:{CELL[1]}:force_original_aspect_ratio=decrease,pad={CELL[0]}:{CELL[1]}:(ow-iw)/2:(oh-ih)/2"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf",
                         f"thumbnail=4,{cell},tile=6x1", "-frames:v", "1", row], check=False)

@@ -3,13 +3,14 @@
 
     python3 test_sethmoji_source_sheet.py
 
-Two claims, run against `sethmoji_source.sheet` itself with clips that ffmpeg makes:
+Three claims, run against `sethmoji_source.sheet` itself with clips that ffmpeg makes:
 
 1. **Three candidates of three sizes give one sheet**: three rows of six cells. Before, ffmpeg
    refused to stack rows of different widths, and no sheet was written.
 2. **One candidate gives a sheet of one row.**
+3. **A row from an earlier run does not stay in the sheet** when its candidate can no longer be read.
 
-No GPU, no network, no writes outside a temporary folder.
+No GPU, no network, no writes outside a temporary folder, apart from Python's own `__pycache__`.
 """
 import os
 import subprocess
@@ -55,6 +56,14 @@ def main():
         clip(f"{d}/c0.mp4", SIZES[0])
         S.sheet(d)
         check("one candidate gives one row of six cells", size_of(f"{d}/sheet.png"), (6 * w, h))
+    with tempfile.TemporaryDirectory() as d:
+        clip(f"{d}/c0.mp4", SIZES[0])
+        with open(f"{d}/c1.mp4", "wb") as f:
+            f.write(b"not a video " * 200)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=size=792x120",
+                        "-frames:v", "1", f"{d}/row1.png"], check=True)
+        S.sheet(d)
+        check("a stale row of an unreadable candidate is not in the sheet", size_of(f"{d}/sheet.png"), (6 * w, h))
 
     print("FAILED" if failed else "all claims hold")
     return 1 if failed else 0
