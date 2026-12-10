@@ -47,7 +47,7 @@ GPU = os.environ.get("GPU_WORKER", "wilson@192.168.0.210")
 MAC = os.environ.get("SETHMOJI_MAC", "")
 MAC_DIR = "Documents/avatars/sethmojis"
 # Where deliver puts a sethmoji: the clone of heidihowilson/sethmojis, or a worktree of it.
-REPO = os.path.expanduser(os.environ.get("SETHMOJIS_REPO", "~/dev/sethmojis"))
+REPO = os.path.expanduser(os.environ.get("SETHMOJIS_REPO") or "~/dev/sethmojis")
 # who the set is of, and the prefix for files in ComfyUI's input folder; jenmoji.py swaps both
 WHO = "seth"
 PREFIX = "sethmoji"
@@ -714,6 +714,8 @@ def deliver(name):
         sh("scp", "-q", *files, f"{MAC}:{MAC_DIR}/")
     if PREFIX == "sethmoji":
         # Sethmojis are their own repo now (heidihowilson/sethmojis): copy in, rebuild, then commit and push there.
+        if not os.path.isdir(f"{REPO}/docs") or not os.path.isfile(f"{REPO}/build.py"):
+            raise SystemExit(f"{REPO} is not a checkout of the sethmojis repo: it needs docs/ and build.py")
         for f in files:
             shutil.copy(f, f"{REPO}/docs")
         sh(sys.executable, f"{REPO}/build.py")

@@ -3,15 +3,17 @@
 
     python3 test_sethmoji_deliver.py
 
-Three claims, run against `sethmoji.py` itself in a child process for each case:
+Five claims, run against `sethmoji.py` itself in a child process for each case:
 
 1. **With SETHMOJIS_REPO set, the meme's files land in that folder's `docs/`** and its `build.py`
    runs once.
 2. **The default folder is not touched** when SETHMOJIS_REPO names another one. The child gets a
    temporary HOME, so `~/dev/sethmojis` is a folder of the test too.
 3. **Without SETHMOJIS_REPO, the files land in `~/dev/sethmojis`**, as before.
+4. **An empty SETHMOJIS_REPO is the same as none.**
+5. **A folder that is not a checkout of the sethmojis repo is refused** before any file is copied.
 
-No GPU, no network, no writes outside a temporary folder.
+No GPU, no network, no writes outside a temporary folder, apart from Python's own `__pycache__`.
 """
 import os
 import subprocess
@@ -37,7 +39,7 @@ def state(path):
 def deliver(home, repo=None):
     env = {k: v for k, v in os.environ.items() if k not in ("SETHMOJIS_REPO", "SETHMOJI_MAC")}
     env["HOME"] = home
-    if repo:
+    if repo is not None:
         env["SETHMOJIS_REPO"] = repo
     return subprocess.run([sys.executable, f"{HERE}/sethmoji.py", "deliver", "probe"],
                           env=env, capture_output=True, text=True)
@@ -72,6 +74,18 @@ def main():
         check("the files are in ~/dev/sethmojis and build.py ran once", state(default) == (sorted(FILES), 1),
               str(state(default)))
         check("the named folder did not change", state(worktree) == (sorted(FILES), 1), str(state(worktree)))
+
+        r = deliver(home, "")
+        check("deliver with an empty SETHMOJIS_REPO exits 0", r.returncode == 0, r.stderr[-300:])
+        check("the files are in ~/dev/sethmojis and build.py ran again", state(default) == (sorted(FILES), 2),
+              str(state(default)))
+
+        bare = f"{home}/dev/wt/not-a-checkout"
+        os.makedirs(bare)
+        r = deliver(home, bare)
+        check("a folder with no docs/ and no build.py is refused", r.returncode != 0 and "not a checkout" in r.stderr,
+              f"exit {r.returncode}: {r.stderr[-300:]}")
+        check("nothing was written into that folder", os.listdir(bare) == [], str(os.listdir(bare)))
 
     print("FAILED" if failed else "all claims hold")
     return 1 if failed else 0
