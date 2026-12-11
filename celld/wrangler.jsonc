@@ -1,0 +1,14 @@
+// Deploys to the self-hosted homied fleet "cast" on CT 113 (celld), not Cloudflare.
+// The Worker runs first on every request so that it can add the cache and CORS headers.
+{
+  "name": "the-cast",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  }
+}
