@@ -1,0 +1,19 @@
+[Unit]
+Description=Cast sprite agent (job worker of the sprite editor + read-only image server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wilson
+WorkingDirectory=/home/wilson/dev/the-cast/local-comfy
+# Not in git: SPRITE_AGENT_TOKEN (the same value as the editor's AGENT_TOKEN), SPRITE_CELLD_BASE
+# (the editor's address) and COMFY_HOST (http://127.0.0.1:8188 on the GPU machine).
+EnvironmentFile=/etc/sprite-agent.env
+ExecStart=/usr/bin/python3 /home/wilson/dev/the-cast/local-comfy/sprite_agent.py
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
