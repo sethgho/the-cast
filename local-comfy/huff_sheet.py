@@ -1,4 +1,4 @@
-"""Huff's sheet.png: retitle Swifton's blank layout, then compose the matted views onto it.
+"""Huff's sheet.png: title the blank layout, then compose the matted views onto it.
 
     python3 huff_sheet.py      # after huff_canon.py views + cut
 """
@@ -6,7 +6,7 @@ import os
 os.chdir("/home/wilson/scratch/huff")
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import numpy as np
-T = Image.open("/home/wilson/scratch/swifton/sheet-blank-s7.png").convert("RGB")
+T = Image.open("/home/wilson/scratch/huff/sheet-blank-s7.png").convert("RGB")
 BOX = (575, 52, 962, 132)                     # the old lettering, inside the ribbon's outline
 reg = T.crop(BOX)
 a = np.array(reg).astype(int)
@@ -26,7 +26,7 @@ T.crop((480, 20, 1060, 180)).save("/tmp/ribbon.png")
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import numpy as np
 
-T = Image.open("sheet-blank-huff.png").convert("RGB")   # retitle.py: SWIFTON erased, HUFF set
+T = Image.open("sheet-blank-huff.png").convert("RGB")   # retitle.py: old title erased, HUFF set
 W, H = T.size  # 1536 x 1024
 INK = (43, 33, 24)
 FONT = "/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf"

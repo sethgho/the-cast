@@ -10,7 +10,7 @@ redrawn - week 1 frost, week 2 greenery, week 3 the tree, week 4 the full specta
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import swifton_canon as C
+import follies_graph as C
 
 ROOT = "/home/wilson/scratch/tv-livingroom/"
 OUT = ROOT + "seasons"

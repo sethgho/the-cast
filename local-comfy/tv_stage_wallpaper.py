@@ -4,13 +4,13 @@
     python3 tv_stage_wallpaper.py
 
 Text-to-image through Qwen-Image-Edit with no input image and the f0llie5 LoRA at 1.2, the same
-graph as swifton_canon.py. Rendered at 1664x928 (16:9-ish, inside the 12GB envelope) for a 1920x1080
+graph as follies_graph.py. Rendered at 1664x928 (16:9-ish, inside the 12GB envelope) for a 1920x1080
 screen; the launcher scales it. The lower third stays dark and plain because the dock sits there.
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import swifton_canon as C
+import follies_graph as C
 
 C.OUT = "/home/wilson/scratch/tv-livingroom/wallpaper"
 PROMPT = ("f0llie5, an empty 1930s vaudeville theatre stage seen straight on from the stalls. Heavy "

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Add a cast member to site/art/hero.png without redrawing anyone already on stage.
 
-    python3 add_to_hero.py add      # widen the stage and add a member (Swifton, 2026-10-17)
-    python3 add_to_hero.py recast   # redraw the fifth seat in place (Swifton -> Huff, 2026-11-11)
+    python3 add_to_hero.py add      # widen the stage and add a member (2026-10-17)
+    python3 add_to_hero.py recast   # redraw the fifth seat in place (Huff, 2026-11-11)
 
 A plain Qwen edit of the whole hero ("keep these four, add a fifth") REDRAWS the company:
 measured, it produced two Cadburys and lost Wilson. So the hero is widened instead:
@@ -19,7 +19,7 @@ measured, it produced two Cadburys and lost Wilson. So the hero is widened inste
 
 `recast` skips 1 and 2: the hero is already wide, so it inpaints the same gap columns below the
 swag only, then step 4 replaces the swag band over the gap with no flame mask, which removes the
-outgoing character's crest. It needs the pre-Swifton hero:
+outgoing character's crest. It needs the four-member hero:
 `git show 7594bf0:site/art/hero.png > $OUT/hero-7594bf0.png`.
 """
 import json, os, sys, time, urllib.request
@@ -121,8 +121,8 @@ def recast():
     region = hero.crop((L, 0, L + 960, H))
     region.paste(inp, (0, 0), m.crop((0, 0, 960, H)).filter(ImageFilter.GaussianBlur(3)))
     hero.paste(region, (L, 0))
-    # Swifton's flame crest reached up into the swag band, which the mask leaves alone, so the
-    # band is re-taken from the pre-Swifton hero (7594bf0), flames and all this time.
+    # The outgoing character's flame crest reached up into the swag band, which the mask leaves alone, so the
+    # band is re-taken from the four-member hero (7594bf0), flames and all this time.
     orig = Image.open(f"{OUT}/hero-7594bf0.png").convert("RGB")
     hero = reswag(orig, hero, keep_flames=False)
     hero.save(f"{OUT}/hero-new.png")
