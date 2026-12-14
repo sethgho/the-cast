@@ -8,7 +8,7 @@ composition matches and the season reads as the same theatre dressed up.
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import swifton_canon as C
+import follies_graph as C
 
 C.OUT = "/home/wilson/scratch/tv-livingroom/halloween"
 BASE = "/home/wilson/scratch/tv-livingroom/"

@@ -2,11 +2,11 @@
 """Huff's canon, drawn locally with the Follies style LoRA.
 
     python3 huff_canon.py views      # turnaround, expressions, props and headshot from the base plate
-    python3 huff_canon.py title      # Swifton's blanked sheet layout, retitled HUFF
+    python3 huff_canon.py title      # the blank sheet layout, titled HUFF
     python3 huff_canon.py cut        # BiRefNet mattes for every view, expression and prop
     python3 huff_canon.py headshot   # the avatar: HEAD matted onto a drawn curtain, toned to the others
 
-Huff replaced Swifton on 2026-11-11 (Seth: "Swifton never caught on"). He is the Wolf of Wall
+Huff joined the cast on 2026-11-11. He is the Wolf of Wall
 Street meme played as a 1933 cartoon: a wolf in a pinstripe suit, and the troupe's grift hunter
 because it takes a wolf to catch a wolf. His name is the middle of $WHUFFIE.
 
@@ -30,7 +30,7 @@ ANGLES_LORA = "qwen-image-edit-2511-multiple-angles-lora.safetensors"
 OUT = "/home/wilson/scratch/huff"
 BASE = f"{OUT}/base.png"
 HEAD = f"{OUT}/head-base.png"      # the approved head-and-shoulders render, pin on the lapel
-BLANK = "/home/wilson/scratch/swifton/sheet-blank-s7.png"
+BLANK = "/home/wilson/scratch/huff/sheet-blank-s7.png"
 
 TRAITS = ("a lean, slim grey timber wolf standing upright like a man, with a long narrow muzzle, the "
           "fur on top of his head slicked straight back into a glossy black combed pompadour, narrow "

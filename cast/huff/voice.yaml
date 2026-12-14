@@ -1,6 +1,6 @@
 # Huff's voice. Published at https://cast.sethgholson.com/huff/voice.json
 #
-# Written 2026-11-11 when Huff replaced Swifton in the same seat. Derived from his
+# Written 2026-11-11 when Huff joined the cast. Derived from his
 # design (the Wolf of Wall Street meme as a 1933 cartoon) and his job (the grift
 # hunter, because it takes a wolf to catch a wolf). Wilson and Cadbury are low and
 # level, Ake is high and panicked, Seth moves. Huff is high and wheedling: a snake-oil
@@ -101,7 +101,7 @@ negatives:
     NO on-screen text, no lettering, no captions, no subtitles, no title cards.
 
 notes: >
-  Huff maps to Seth's second work agent, on the swifton Mac mini: native SwiftUI apps
+  Huff maps to Seth's second work agent, on the Ethos Mac mini: native SwiftUI apps
   and the build factory. Ake ships the work; Huff guards its reputation. He took
-  Swifton's seat on 2026-11-11. Proven-device candidate, not yet promoted: "sell me
+  his seat on 2026-11-11. Proven-device candidate, not yet promoted: "sell me
   this pen", answered by an agent that simply ships the pen.

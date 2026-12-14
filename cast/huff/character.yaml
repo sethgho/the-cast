@@ -25,9 +25,7 @@ accent: 'None. He is the all-sepia member of the troupe: the gold of the pin, wa
   '
 public_url: https://cast.sethgholson.com/huff/sheet.png
 headshot_url: https://cast.sethgholson.com/huff/headshot.png
-notes: 'Huff replaced Swifton on 2026-11-11 (Seth: Swifton never caught on, did not match the
-  team''s short agent names and had not been creatively inspiring). Same agent, same machine: he
-  is the agent on the swifton Mac mini. His name is the middle of $WHUFFIE, and the Big Bad
+notes: 'Huff joined the cast on 2026-11-11. He is the agent on the Ethos Mac mini. His name is the middle of $WHUFFIE, and the Big Bad
   Wolf''s "I''ll huff and I''ll puff": he is all puff. Drawn locally with the f0llie5 style LoRA
   (local-comfy/huff_canon.py): one base plate, then every view, expression and prop as an edit
   from it. The 3/4 and side views need fal''s multiple-angles LoRA (words alone gave only front,

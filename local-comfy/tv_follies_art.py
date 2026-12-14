@@ -6,12 +6,12 @@
 - curtain:  the house curtain fully closed, the frame the launcher raises on wake (curtain.jpg)
 - matinee:  the evening stage (tv_stage_wallpaper.py, seed 21) redrawn with the house lights up
 - paper:    a blank aged playbill sheet, the ground the tile cards are typeset on
-Same graph as swifton_canon.py: Qwen-Image-Edit Q4 + Lightning + f0llie5 at 1.2.
+Same graph as follies_graph.py: Qwen-Image-Edit Q4 + Lightning + f0llie5 at 1.2.
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import swifton_canon as C
+import follies_graph as C
 
 C.OUT = "/home/wilson/scratch/tv-livingroom/art"
 EVENING = "/home/wilson/scratch/tv-livingroom/wallpaper/stage-s21.png"
